@@ -1,0 +1,20 @@
+{
+  "name": "News Bias",
+  "description": "Classifies and summarizes news articles",
+  "version": "0.6",
+  "manifest_version": 3,
+  "action": {
+    "default_popup": "mypopup.html",
+    "default_icon": "icon.png"
+  },
+
+  "content_scripts": [
+    {
+     "matches": ["<all_urls>"],
+     "js": ["content.js"],
+     "run_at": "document_idle"
+    }
+  ],
+
+  "permissions": ["scripting", "tabs"]
+}
