@@ -2,10 +2,16 @@
 console.log("Content script loaded!");
 
 function scrapePage() {
-    const article = document.querySelector("article");
+    const articles = document.querySelectorAll("article");
 
-    if (article) {
-        return article.innerText;
+    if (articles.length > 0) {
+        let allText = "";
+
+        for (const article of articles) {
+            allText += article.innerText + "\n\n";
+        }
+
+        return allText.trim();
     } else {
         return document.body.innerText;
     }

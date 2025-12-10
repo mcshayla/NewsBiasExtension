@@ -26,10 +26,23 @@ document.getElementById("news_button").addEventListener("click", () => {
                 const data = await response.json();
                 console.log("Backend response: ", data);
                 document.getElementById("bias").textContent = data.bias;
-                document.getElementById("bullet_points").textContent = data.bullet_points;
+                displaySummary(data.bullet_points);
             } catch (err) {
                 console.log("error", err);
             }
         });
     });
 });
+
+function displaySummary(points) {
+  const ul = document.createElement('ul');
+  points.forEach(point => {
+    const li = document.createElement('li');
+    li.textContent = point.replace(/^- /, '').trim();
+    ul.appendChild(li);
+  });
+
+  const summaryContainer = document.getElementById('bullet_points');
+  summaryContainer.innerHTML = '';
+  summaryContainer.appendChild(ul);
+}

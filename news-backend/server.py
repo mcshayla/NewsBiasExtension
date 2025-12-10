@@ -14,9 +14,10 @@ app = FastAPI()
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
 
-MODEL_NAME = "cardiffnlp/xlm-twitter-politics-sentiment"
-tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-classifier = AutoModelForSequenceClassification.from_pretrained(MODEL_NAME)
+# MODEL_NAME = "cardiffnlp/xlm-twitter-politics-sentiment"
+# MODEL_NAME = 
+tokenizer = AutoTokenizer.from_pretrained("bert-base-cased")
+classifier = AutoModelForSequenceClassification.from_pretrained("bucketresearch/politicalBiasBERT")
 labels = ["Left", "Center", "Right"]
 
 
@@ -76,6 +77,7 @@ def ask_models(article: Article):
 
     # classified_bias = classify_response.json().get("response", "").strip()
 
+    #####################################################################################
     summarize_prompt = f"""
         Provide a brief 2-3 bullet point summary of the following news article. Each bullet point should only be one sentence.
         Article:
@@ -97,5 +99,5 @@ def ask_models(article: Article):
     print(bullet_points)
     return {
         "bias": classified_bias,
-        "bullet_points": bullet_points
+        "bullet_points": []
     }
